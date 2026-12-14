@@ -104,11 +104,15 @@ checksums are verified first, and the archived article assets in `publication/`
 are never overwritten. Single families can be run directly, e.g.
 `Rscript --vanilla figures/pme_overlays.R` or `Rscript --vanilla tables/render.R`.
 
-Verified against the manuscript (Overleaf revision `02e1166`; Windows, R 4.4.3):
+The current renderers include the ESD panel corrections. See the
+[article map](docs/ARTICLE_MAP.md) for the revised outputs and Appendix C.
+The files in `publication/figures/` preserve the v1.0.0 artwork.
+
+Historical v1.0.0 verification against the manuscript (Overleaf revision `02e1166`; Windows, R 4.4.3):
 
 - **All five tables and the quoted in-text values** (PME pooled gains, A3 values)
   are identical to the manuscript.
-- **All 17 figure pairs** regenerate pixel-identical to the figures in the
+- **All 17 figure pairs** regenerated pixel-identical to the figures in the
   manuscript; the manuscript's figure files are the repository's renders.
 
 Other systems and graphics library versions may change PDF bytes or anti-aliasing
@@ -183,8 +187,9 @@ diagnostics, not validation of physical extremes.
 ## Citation
 
 Please cite the article and this software. Citation metadata are in
-[CITATION.cff](CITATION.cff); the archived release DOI will be added after
-deposit. The graph-cut method builds on Thao et al. (2022). The GCO notice
+[CITATION.cff](CITATION.cff); [v1.0.0](https://doi.org/10.5281/zenodo.24323823) preserves
+the original rendering code and compact results. The revised panel labels
+postdate this archive. The graph-cut method builds on Thao et al. (2022). The GCO notice
 requests citation of Boykov, Veksler and Zabih (2001), Kolmogorov and Zabih
 (2004) and Boykov and Kolmogorov (2004).
 

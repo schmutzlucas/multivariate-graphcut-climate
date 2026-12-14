@@ -1,5 +1,28 @@
 # Article figures and tables
 
+## ESD panel correction (EGUsphere-2026-7194)
+
+Manuscript revision `f504fe9` uses Appendix C for the former supplement.
+Run `Rscript --vanilla tools/reproduce.R` and use the matching
+`renderer_stem` and `manuscript_asset` columns of
+`publication/figure_manifest.csv` to place the PDFs. The figure filenames
+are unchanged. Use the generated `figures/perfect_model/PME_LDR_overlay_subfigures.tex`
+under the output root as `figures/PME_LDR_overlay_subfigures.tex` in LaTeX.
+
+| Figure | Panel order, left to right within each row |
+| --- | --- |
+| 1 and 2 | (a, b) first diagnostic, (c, d) second. Baseline left, GC right. |
+| 6 | (a)–(f) for λ = 0, 0.025, 0.125, 0.25, 0.5, 1.0 |
+| A2 | (a)–(d) for LDR masses 0.5%, 2.5%, 5%, 10% |
+| A3 | Existing (a) distance and (b) fragmentation |
+| C1–C5 (also S1–S5) | (a)–(o) for the same 15 models from ACCESS-CM2 to TaiESM1 |
+
+The 17 generated PDFs matched the manuscript graphics in a raster comparison
+on Windows with R 4.4.3. Nine PDFs retain the original visual output.
+The checksums and inventory below describe the frozen v1.0.0 selection.
+
+## Original v1.0.0 mapping
+
 The selected article is **Beyond mean fields: a multivariate graph-cut approach
 to climate-model combination**, manuscript revision
 `02e11666e50bfde8c6976c1a0abd654caa3ff2b8`, including its separate Supplement.

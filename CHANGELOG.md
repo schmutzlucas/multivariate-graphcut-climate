@@ -1,6 +1,11 @@
 # Changelog
 
-## 1.0.0 (unreleased)
+## Unreleased
+
+- Label panels in Figs. 1, 2, 6 and C1–C5 and align Fig. A2 headings with
+  the other figures. Preserve the v1.0.0 inputs and frozen artwork.
+
+## 1.0.0
 
 First public version accompanying the ESD manuscript *Beyond mean fields: a
 multivariate graph-cut approach to climate-model combination*.

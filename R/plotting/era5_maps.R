@@ -605,10 +605,17 @@ assemble_era5_fourmap <- function(fields,lon,lat,kind) {
     era5_column_title_grob(headings[column],paste0('method-',column)),t=g$method_row,l=c(3,5)[column],clip='off')
   plots <- list(); built <- list()
   for(row in 1:2) {
-    table <- gtable::gtable_add_grob(table,era5_row_title_grob(labels[[row]],paste0('diagnostic-',row)),
-      t=g$title_rows[row],l=3,r=5,clip='off',name=paste0('diagnostic-',row))
     for(column in 1:2) {
       i <- (row-1)*2+column
+      # Repeat the diagnostic within each map column so the right tag
+      # cannot collide with a heading centred across the pair.
+      table <- gtable::gtable_add_grob(table,
+        era5_row_title_grob(labels[[row]],paste0('diagnostic-',i)),
+        t=g$title_rows[row],l=c(3,5)[column],name=paste0('diagnostic-',i))
+      tag <- grid::textGrob(sprintf("(%s)", letters[i]), x=0, just="left",
+        gp=grid::gpar(fontfamily="sans", fontsize=9, col="#202020"))
+      table <- gtable::gtable_add_grob(table, tag, t=g$title_rows[row],
+        l=c(3,5)[column], name=paste0("panel-tag-", i))
       plot <- era5_map_panel(fields[[i]],lon,lat,scale_kind,limits[[row]],column==1,row==2)
       plots[[i]] <- plot; built[[i]] <- ggplot2::ggplot_build(plot)
       gt <- ggplot2::ggplotGrob(plot)
@@ -693,8 +700,17 @@ verify_era5_fourmap <- function(plot) {
   for(row in 1:2) {
     label <- era5_row_title_grob(meta$row_labels[[row]])
     add_text(label,paste0('row',row))
-    stopifnot(tail(text_boxes,1)[[1]][['width_mm']] < 157.5,
-      tail(text_boxes,1)[[1]][['height_mm']] <= g$heights[g$title_rows[row]])
+    # A centred diagnostic must leave space for the left-aligned tag.
+    for(i in (2*row-1):(2*row)) {
+      key <- paste0("panel-tag-", i)
+      tag <- plot$grobs[[match(key, plot$layout$name)]]
+      add_text(tag,key)
+      stopifnot(identical(tag$label, sprintf("(%s)", letters[i])),
+        text_boxes[[key]][["height_mm"]] <= g$heights[g$title_rows[row]],
+        text_boxes[[key]][["width_mm"]] + 1 <
+          (g$map_width_mm - text_boxes[[paste0('row',row)]][["width_mm"]])/2)
+    }
+    stopifnot(text_boxes[[paste0('row',row)]][['height_mm']] <= g$heights[g$title_rows[row]])
     bar <- era5_colourbar(meta$built[[(row-1)*2+1]]$plot$scales$get_scales('fill'),row,'check',
       era5_colourbar_unit(meta$kind,row))
     ticks <- Filter(function(x) inherits(x,'text'),as.list(bar$children))

@@ -164,7 +164,8 @@ for (filename in names(sets)) {
     geom_raster(aes(fill = model), interpolate = FALSE) +
     geom_path(data = coast, aes(lon, lat, group = group), inherit.aes = FALSE,
               colour = "#303030", linewidth = .12) +
-    facet_wrap(vars(panel), ncol = panel_columns) +
+    facet_wrap(vars(panel), ncol = panel_columns,
+      labeller = labeller(panel = function(x) sprintf("(%s)  %s", letters[seq_along(x)], x))) +
     scale_fill_manual(values = palette, limits = b$model_names, drop = FALSE, name = NULL) +
     coord_fixed(ratio = map_ratio, xlim = c(-180.5, 179.5), ylim = c(-90.5, 90.5),
                  expand = FALSE, clip = if (show_stat) "off" else "on") +
@@ -175,7 +176,7 @@ for (filename in names(sets)) {
           panel.border = element_rect(fill = NA, colour = "#999999", linewidth = .25),
           panel.spacing.x = grid::unit(if (balanced_maps_only) 4 else 2.5, "mm"),
           panel.spacing.y = grid::unit(if (panel_columns == 2L) 2 else if (balanced_maps_only) 5 else 3, "mm"),
-          strip.text = element_text(size = 10, colour = "#303030", margin = margin(0, 0, 3, 0)),
+          strip.text = element_text(size = 10, hjust = 0, colour = "#202020", margin = margin(0, 0, 3, 0)),
           legend.position = "none",
           plot.margin = margin(5, 5, if (show_stat) 14 else 5, 5))
   if (show_stat) {

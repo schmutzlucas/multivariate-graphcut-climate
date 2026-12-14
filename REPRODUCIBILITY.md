@@ -27,7 +27,13 @@ figures. Level 1 lays out these numbers; it does not re-estimate densities or
 rerun the optimiser. PME tables derive from all 450 reference/period/diagnostic
 score pairs. The histogram figure derives from saved cellwise correlations.
 
-### Agreement with the manuscript (Overleaf `02e1166`)
+### Revised panel labels
+
+The current Level 1 run uses the same numerical inputs and panel order.
+Compare its output with the [revised manuscript mapping](docs/ARTICLE_MAP.md).
+Eight graphics and the A2 LaTeX layout differ from v1.0.0.
+
+### Historical v1.0.0 agreement with the manuscript (Overleaf `02e1166`)
 
 | Check | Result |
 | --- | --- |

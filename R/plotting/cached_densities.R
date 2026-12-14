@@ -132,7 +132,9 @@ plot_cached_reference_density <- function(recipe) {
     ggplot2::geom_vline(data=recipe$annotations,
       ggplot2::aes(xintercept=x_value,colour=method,linetype=statistic),
       linewidth=.55,alpha=.9) +
-    ggplot2::facet_wrap(~reference,ncol=5) +
+    ggplot2::facet_wrap(~reference,ncol=5,
+      labeller=ggplot2::labeller(reference=function(x)
+        sprintf("(%s) %s", letters[seq_along(x)], x))) +
     ggplot2::scale_color_manual(values=c("MMM"="#1f77b4","GC-0.125"="#d62728"),
       labels=c("MMM"="D-MMM","GC-0.125"="GC-0.125")) +
     ggplot2::scale_x_continuous(limits=c(0,1)) +
@@ -141,5 +143,7 @@ plot_cached_reference_density <- function(recipe) {
       x="Hellinger distance",y="Weighted density",color="Method",linetype="Statistic") +
     ggplot2::theme_minimal(base_size=12) +
     ggplot2::theme(legend.position="top",plot.title=ggplot2::element_text(face="bold"),
-                   strip.text=ggplot2::element_text(face="bold"))
+                   # 34 cm export scaled to the manuscript text width.
+                   strip.text=ggplot2::element_text(size=16,face="plain",hjust=0,
+                     colour="#202020",margin=ggplot2::margin(t=5,b=5)))
 }
